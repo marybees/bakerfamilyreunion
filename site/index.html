@@ -1,0 +1,388 @@
+<title>Baker Family Reunion 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, deadpan corporate polish on a family reunion
+   IDEA a Fortune 500 annual report for a family that plays croquet
+   PICTURE the watercolor house, with tappable family "vignette" hotspots
+   COLOUR sand ground, navy ink, cranberry accent, sea-glass + sky support
+   TYPE Fraunces display + Inter text
+   LAYOUT title over full-width house; phone: title, house, chips, bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#f6efe2,#14202e);--card:light-dark(#fffaf1,#1c2b3c);--ink:light-dark(#16263a,#f1e9db);--soft:light-dark(#5b6676,#a9b4c2);--navy:#16263a;--cran:light-dark(#b3263a,#ff6b7d);--sea:light-dark(#2f8f83,#6fd0c2);--sky:light-dark(#3f7fbf,#8cc0f0);--amber:light-dark(#b9770e,#f2b84b);--line:light-dark(#e2d6c0,#2c3e52);--pink:light-dark(#c2417c,#f28bb8);--grey:light-dark(#7a8290,#9aa4b2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,6vw,64px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:.4em}
+h3{font-size:20px;font-weight:600}
+p{margin:.4em 0}
+a{color:var(--sky)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.btn{display:inline-block;background:var(--cran);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;min-height:44px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);color:#fff;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:6}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:800 18px Fraunces,serif;color:#fff;text-decoration:none;white-space:nowrap}
+.brand sup{font:500 10px Inter;cursor:help}
+nav.tabs{display:flex;gap:4px}
+nav.tabs a{color:#dfe6ef;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap}
+nav.tabs a[aria-current=page]{background:#ffffff1f;color:#fff}
+.trophy{background:none;border:0;font-size:22px;cursor:pointer;min-width:44px;min-height:44px}
+@media(max-width:760px){nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--navy);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}nav.tabs a{display:flex;flex-direction:column;align-items:center;font-size:12px;padding:6px 8px;gap:2px}nav.tabs a span{font-size:20px}}
+@media(min-width:761px){nav.tabs a span{display:none}body{padding-bottom:0}}
+.view[hidden]{display:none}
+.hero h1{margin-top:.2em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:.6em 0 0;font-size:18px;font-weight:600}
+.meta b{color:var(--cran)}
+.count{font:800 clamp(40px,6vw,64px)/1 Fraunces,serif;color:var(--cran);font-variant-numeric:tabular-nums}
+.herogrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.house{position:relative;margin-top:18px;border-radius:18px;overflow:hidden;background:#fbf7ee;border:1px solid var(--line)}
+.house img{display:block;width:100%;height:auto}
+.spot{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--cran);color:#fff;border:3px solid #fff;font:700 14px Inter;cursor:pointer;box-shadow:0 2px 6px #0004}
+.spot:focus-visible,.spot:hover{outline:3px solid var(--amber)}
+.tip{position:absolute;left:12px;right:12px;bottom:12px;background:#16263aee;color:#fff;border-radius:12px;padding:12px 14px;font-size:15px}
+.chips{display:none;gap:8px;overflow-x:auto;padding:12px 0 4px}
+@media(max-width:600px){.spot{width:28px;height:28px;font-size:12px}.chips{display:flex}.herogrid{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:20px}
+.stats div{border-top:3px solid var(--navy);padding-top:8px}
+:root[data-theme=dark] .stats div{border-color:var(--sea)}
+.stats b{display:block;font:800 32px Fraunces,serif;color:var(--ink)}
+.stats span{font-size:14px;color:var(--soft)}
+.people{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.person{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.person .face{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px Fraunces,serif;color:#fff;margin-bottom:8px}
+.person i{color:var(--soft);font-size:14px}
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:var(--line)}
+.tl article{position:relative;margin-bottom:22px}
+.tl article::before{content:"";position:absolute;left:-26px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--navy);border:3px solid var(--bg)}
+.tl article.now::before{background:var(--cran);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--cran) 25%,transparent)}}
+@media(prefers-reduced-motion:reduce){.tl article.now::before{animation:none}}
+.tl .yr{font:800 28px Fraunces,serif;color:var(--cran)}
+.tl ul{margin:.4em 0 0;padding-left:1.1em}
+.tl li{margin:.25em 0}
+.shirts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.shirt svg{width:100%;height:150px;display:block}
+.placard{font-size:14px;font-style:italic;border-left:3px solid var(--amber);padding-left:10px;margin-top:10px}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.toggle button{background:var(--card);color:var(--ink);border:0;padding:10px 14px;font:600 15px Inter;cursor:pointer;min-height:44px}
+.toggle button[aria-pressed=true]{background:var(--navy);color:#fff}
+.day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.day .d{font:800 26px Fraunces,serif;line-height:1;text-align:right;min-width:3.2em;font-variant-numeric:tabular-nums}
+.day .d small{display:block;font:600 13px Inter;color:var(--soft)}
+.day .ev{display:flex;flex-wrap:wrap;gap:6px}
+.day .chip,.legend .chip{white-space:normal;max-width:100%}
+.day.reunion .d{color:var(--cran)}
+.c-arrive{background:color-mix(in srgb,var(--sea) 18%,transparent);color:var(--sea);border-color:var(--sea)}
+.c-avoid{background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber);border-color:var(--amber)}
+.c-leave{background:color-mix(in srgb,var(--sky) 18%,transparent);color:var(--sky);border-color:var(--sky)}
+.c-sox{background:var(--cran);color:#fff}
+.c-lawn{background:color-mix(in srgb,var(--sea) 25%,transparent);color:var(--ink)}
+.c-dinner{background:color-mix(in srgb,#e07a1f 22%,transparent);color:var(--ink);border-color:#e07a1f}
+.c-game{background:color-mix(in srgb,#7a4fc2 22%,transparent);color:var(--ink);border-color:#7a4fc2}
+.c-open{background:transparent;border:1px dashed var(--grey);color:var(--soft)}
+.c-fourth{background:var(--navy);color:#fff}
+:root[data-theme=dark] .c-fourth{background:#f1e9db;color:#16263a}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.form{display:grid;gap:12px;max-width:640px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input,select{font:16px Inter;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.row2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.ok{background:color-mix(in srgb,var(--sea) 15%,transparent);border:1px solid var(--sea);border-radius:12px;padding:12px 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--soft)}}
+.meter{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;width:23%;background:linear-gradient(90deg,var(--sky),var(--cran))}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:9;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:20px max(5vw,16px) calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px #0003;max-height:80vh;overflow:auto}
+footer{background:var(--navy);color:#dfe6ef;margin-top:24px}
+footer a{color:#fff}
+.foot{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.seal{display:inline-flex;align-items:center;gap:8px;border:2px solid #7fd1a6;color:#bff0d3;border-radius:999px;padding:6px 12px;font-weight:700;background:none;cursor:pointer;font-size:14px}
+.sponsor img{width:150px;height:auto;display:block;margin-top:6px}
+.accent button{background:#ffffff14;color:#fff;border:1px solid #ffffff33;border-radius:8px;padding:8px 10px;font:600 14px Inter;cursor:pointer;min-height:40px}
+.accent button[aria-pressed=true]{background:#fff;color:#16263a}
+.preview{background:var(--amber);color:#1c1300;text-align:center;font-size:14px;padding:6px 16px;font-weight:600}
+</style>
+
+<div class="preview">Preview build · sample content · sign-ups and uploads aren't connected yet</div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home">Baker Family Reunion<sup title="Not actually trademarked">™</sup></a>
+  <nav class="tabs" aria-label="Main">
+    <a href="#home"><span>🏠</span>Home</a><a href="#schedule"><span>📅</span>Schedule</a><a href="#trip"><span>✈️</span>Trip</a><a href="#explore"><span>🏖️</span>Explore</a><a href="#photos"><span>📸</span>Photos</a>
+  </nav>
+  <button class="trophy" id="trophyBtn" aria-label="The Trophy">🏆</button>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="band hero"><div class="wrap">
+    <div class="herogrid">
+      <div>
+        <p class="muted small">Reconvening the Bakers since 2022. Attendance strongly encouraged.</p>
+        <h1>Baker Family Reunion 2027</h1>
+        <div class="meta"><span><b>June 30 – July 7, 2027</b></span><span>Sandwich, Massachusetts · Cape Cod · Boston</span></div>
+      </div>
+      <div><div class="count" id="count">–</div><div class="small muted">days until mandatory fun</div></div>
+    </div>
+    <div class="house" id="house">
+      <img src="assets/house-watercolor.png" alt="Watercolor painting of the Baker reunion house in Sandwich, a cream saltbox with a brown roof">
+      <div id="spots"></div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="small muted">Caricature illustrations of the family are in production. Tap a dot to meet the cast.</p>
+    <div class="stats">
+      <div><b>10</b><span>home cities</span></div><div><b>1</b><span>house (est. 1889)</span></div><div><b>7</b><span>game nights</span></div><div><b>0</b><span>electricity before 1963</span></div><div><b>∞</b><span>croquet grudges</span></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap grid">
+    <a class="card" href="#trip" style="text-decoration:none;color:inherit"><h3>RSVP &amp; plan your trip</h3><p class="muted small">Coming? Tell us how many, how you're getting here and your t-shirt sizes.</p></a>
+    <a class="card" href="#schedule" style="text-decoration:none;color:inherit"><h3>See the schedule</h3><p class="muted small">Seven nights of <span data-w="dinner">dinner</span> and game nights, all open for hosts.</p></a>
+    <a class="card" href="#explore" style="text-decoration:none;color:inherit"><h3>Tubby's Guide</h3><p class="muted small">Restaurants, <span data-w="beach">beaches</span> and the Wing Fort House, which we've never toured.</p></a>
+  </div></div>
+
+  <div class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+    <h2>Meet the Bakers</h2>
+    <p class="muted">Senior leadership, regional offices and the Canine Division.</p>
+    <div class="people" id="people"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap" style="display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    <div>
+      <h2>The Official Timeline</h2>
+      <p class="small muted">Maintained by Aunt Marion, Chief Archivist. Please return all reunion memories by the due date.</p>
+      <div class="tl" id="timeline"></div>
+    </div>
+    <div>
+      <h2>T-Shirt Hall of Fame</h2>
+      <p class="small muted">Very serious placards for very casual shirts.</p>
+      <div class="shirts" id="shirts"></div>
+      <div class="card" style="margin-top:18px">
+        <h3>Our Story</h3>
+        <p>On January 2, 1889, a Finnish immigrant named Alexander Boght, with a baby on the way and the confidence of a man who had never heard of a building inspector, bought this land. He became a foreman in the cranberry bogs, the most Cape Cod job title ever recorded.</p>
+        <p>The house didn't get electricity until 1963. It ran for 74 years on daylight, candles and grit, so any complaints about the Wi-Fi will be reviewed accordingly.</p>
+        <p class="small muted">Sandwich: settled 1637, incorporated 1639, oldest town on the Cape (Yarmouth disagrees). The Wing Fort House (1641) is walking distance down Spring Hill Road. We've never taken the tour.</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="view" id="v-schedule" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Schedule</h1>
+    <p class="muted">Fly in Tue or Wed, fly out the following Tue or Wed, and skip the holiday rush. Open slots need a host.</p>
+    <div class="toggle" role="group" aria-label="Calendar view" style="margin-top:12px">
+      <button data-v="travel">Travel</button><button data-v="act">Activities</button><button data-v="all" aria-pressed="true">Everything</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <p class="small" id="progress"></p>
+    <div id="days"></div>
+    <p class="small muted" style="margin-top:14px">All game selections subject to review by the Games Master, Uncle Sean. Rulings are final. Appeals may be filed with the Games Master.</p>
+  </div></div>
+</section>
+
+<!-- TRIP -->
+<section class="view" id="v-trip" hidden>
+  <div class="band"><div class="wrap" style="display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    <div>
+      <h1>Trip</h1>
+      <p class="muted">RSVP and travel plans in one form. Fill in what you know now, add flights later.</p>
+      <form class="form" id="rsvp">
+        <label>Are you coming?<select id="r-coming"><option>Yes!</option><option>Maybe</option><option>Sadly no</option></select></label>
+        <label>Family name<input id="r-name" placeholder="The Portland Bakers" required></label>
+        <div class="row2"><label>Adults<input id="r-adults" type="number" min="0" value="2" inputmode="numeric"></label><label>Kids<input id="r-kids" type="number" min="0" value="0" inputmode="numeric"></label></div>
+        <label>Coming from<select id="r-from"></select></label>
+        <div class="row2"><label>Arriving<input id="r-arr" type="date" value="2027-06-30"></label><label>Leaving<input id="r-dep" type="date" value="2027-07-07"></label></div>
+        <label>Airport<select id="r-air"><option>Boston Logan (BOS)</option><option>Providence (PVD)</option><option>Driving</option></select></label>
+        <label>T-shirt sizes<input id="r-shirts" placeholder="M, L, Kids S"></label>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="r-cart" style="min-height:auto"> Want in on a golf cart?</label>
+        <button class="btn" type="submit">Report for duty</button>
+        <div id="rsvpOk" class="ok" hidden></div>
+      </form>
+      <div class="card" style="margin-top:20px">
+        <h3>Ryan Sighting Probability</h3>
+        <p class="small muted">Last seen at a reunion: 2023. VIP lawn chair reserved.</p>
+        <div class="meter"><i></i></div><p class="small">Cloudy, with a chance of Ryan.</p>
+      </div>
+    </div>
+    <div>
+      <h2>Getting here</h2>
+      <div class="card"><h3>Boston or Providence?</h3><p><b>Boston Logan (BOS)</b>: most flights, usually the best fares, about 60 miles to Sandwich.</p><p><b>Providence (PVD)</b>: smaller and calmer, a similar drive. Worth checking, especially from Atlanta.</p><p class="small muted">Tip: search both at once in Google Flights ("BOS, PVD"). Book by March–April 2027.</p></div>
+      <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>From</th><th>Fly into</th><th>Tip</th></tr></thead><tbody id="cities"></tbody></table></div>
+    </div>
+  </div></div>
+  <div class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap" style="display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    <div>
+      <h2>The Uncle Mike Fleet Program</h2>
+      <p>In recognition of Uncle Mike's years of distinguished service behind the wheel of the Camp Whittier Gator, the committee has procured replacement vehicles for the Cape Cod campaign. Other family members may ride along at the Director's discretion. Walking remains available to everyone else.</p>
+      <p><b>Our fleet:</b> two (2) six-seat carts from C2 Vehicles in Wareham (formerly CCE), delivered to the house. Estimated about $400 per cart for the week, split among families.</p>
+      <p class="small muted">Know before you ride: carts stay on the property (not street-legal), every driver needs a license, 2 per bench, keys out after each use. Phone: (508) 273-9939 · <a href="https://c2vehicles.com">c2vehicles.com</a></p>
+    </div>
+    <div>
+      <h2>Where to stay</h2>
+      <p><b>The house, on Airbnb.</b> 4 bedrooms available for family: the upstairs second bedroom in the main house, plus all the bedrooms in the Old House.</p>
+      <a class="btn" href="https://www.airbnb.com/h/twentyroos">View on Airbnb</a>
+      <p class="ok" style="margin-top:14px">🏡 More places to stay coming soon. We're gathering rental houses around Sandwich and will add them in early 2027.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- EXPLORE -->
+<section class="view" id="v-explore" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Tubby's Guide to Sandwich &amp; The Cape</h1>
+    <p class="muted">Reunion Edition. Every 🐾 pick is Tubby-approved.</p>
+    <div class="toggle" role="group" aria-label="Guide section" style="margin:12px 0 18px"><button data-g="food" aria-pressed="true">Restaurants</button><button data-g="do">Activities</button></div>
+    <div class="grid" id="guide"></div>
+  </div></div>
+</section>
+
+<!-- PHOTOS -->
+<section class="view" id="v-photos" hidden>
+  <div class="band"><div class="wrap">
+    <h1>The Official Archive</h1>
+    <p class="muted">Every blurry croquet shot, preserved for posterity.</p>
+    <div class="card" style="margin-top:16px;max-width:640px">
+      <h3>Upload your photos</h3>
+      <p class="small muted">Coming soon: upload straight from your phone, no Google account needed. Photos go to the family's Baker Family Reunion 2027 album.</p>
+      <button class="btn" disabled style="opacity:.6">Choose photos</button>
+    </div>
+    <div class="card" style="margin-top:16px;max-width:640px">
+      <h3>📸 Photo Challenge</h3>
+      <ul><li>Best croquet trash-talk face</li><li>Amanda's longest hit</li><li>The golf cart in motion</li><li>A sunset from Tree House</li><li>Every family in one shot</li></ul>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap foot">
+  <div><b>Baker Family Reunion</b><p class="small">Home · Schedule · Trip · Explore · Photos<br>Our Story · Careers · FAQ</p><p class="small">Contact the Reunion Committee through the RSVP form.</p></div>
+  <div><p class="small">Translate this site</p><div class="accent" role="group" aria-label="Accent"><button data-a="std" aria-pressed="true">Standard</button> <button data-a="simon">🇦🇺 Simon</button> <button data-a="mark">🗽 Mark</button></div><p class="small" id="accentNote" style="min-height:1.5em"></p></div>
+  <div class="sponsor"><button class="seal" id="seal">☘️ Certified 100% Irish*</button><p class="small">*Per Grandmama. Not verified by any DNA test, and we're not asking.</p><p class="small" style="margin-top:14px">Proudly sponsored by</p><a href="https://agentrelay.com"><img src="assets/agent-relay-logo.png" alt="Agent Relay"></a><p class="small">Relay races not included.</p></div>
+</div><p class="wrap small" style="margin-top:20px;opacity:.75">© 2027 Baker Family Reunion Holdings (not a real company). Made with love, sunscreen and an unreasonable amount of planning.</p></footer>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"><div class="wrap" id="sheetBody"></div><button class="btn ghost" id="sheetClose" style="margin-top:12px">Close</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const spots=[
+ {x:16,y:86,t:"Uncle Mike, Director of Fleet Operations",d:"Golf cart #1 of 2, reserved. A tiny Gator photo is taped to the dashboard for morale. Range: the yard. Walking: not observed."},
+ {x:44,y:92,t:"Freddy & May, t-ball division",d:"The ball is still on the tee. The bat is mostly decorative."},
+ {x:47,y:66,t:"Uncle Mike, Executive Chef",d:"Gramps' famous macaroni and cheese. Recipe classified."},
+ {x:77,y:44,t:"Uncle Sean, Games Master",d:"Game night is in session. Rulings are final."},
+ {x:22,y:12,t:"Amanda, professional softball",d:"Scoreboard: AMANDA 47 · EVERYONE ELSE 0. That star is her last hit."},
+ {x:5,y:72,t:"Tubby, Chief Morale Officer",d:"Find Tubby. She's usually behind something."}
+];
+$('#spots').innerHTML=spots.map((s,i)=>`<button class="spot" style="left:${s.x}%;top:${s.y}%" data-i="${i}" aria-label="${esc(s.t)}">${i+1}</button>`).join('');
+$('#chips').innerHTML=spots.map((s,i)=>`<button class="chip c-open" data-i="${i}" style="min-height:40px">${i+1}. ${esc(s.t.split(',')[0])}</button>`).join('');
+const tip=$('#tip');
+$$('[data-i]').forEach(b=>b.addEventListener('click',()=>{const s=spots[b.dataset.i];tip.innerHTML=`<b>${esc(s.t)}</b><br>${esc(s.d)}`;tip.hidden=false}));
+tip.addEventListener('click',()=>tip.hidden=true);
+
+const days=Math.max(0,Math.ceil((new Date(2027,5,30)-new Date())/864e5));
+$('#count').textContent=days.toLocaleString();
+
+const people=[
+ ["Uncle Mike","Bend, OR","Director of Fleet Operations. Undefeated against the lake.","#2f8f83"],
+ ["Aunt Marion","Santa Barbara, CA","Chief Archivist & Chief Sun Safety Officer.","#3f7fbf"],
+ ["Michaela","Portland, OR","Chief Music Officer. Undefeated at Name That Tune.","#c2417c"],
+ ["Brennan & Kelly","San Diego area, CA","Vice President of ████████ · Head of Early Childhood Education.","#16263a"],
+ ["Simon, Jenny, Oliver & Thatcher","Altamont, NY","Northeast Regional Office. Chief Formality Officer, COO, Head of Defense, VP of Snack Procurement.","#b3263a"],
+ ["Erin, Mark, Michael & James","Long Beach, NY","Head of Education, Spelling Bee Champion, Department of Beach Safety (off-duty, allegedly).","#2f8f83"],
+ ["Uncle Sean","Atlanta, GA","Games Master. Head Coach, Department of Mandatory Fun.","#b9770e"],
+ ["Rachel & Jordan","Ohio","Just married. Chief Judge · Director of Government Relations.","#7a4fc2"],
+ ["Mary, Will, May & Freddy","Sandwich, MA","Host family. May: Director of Hugs. Freddy: Head of Player Development.","#b3263a"],
+ ["Tubby","Sandwich, MA","Chief Morale Officer. Most reunions attended (Canine Division).","#7a8290"]
+];
+$('#people').innerHTML=people.map(p=>`<div class="person"><div class="face" style="background:${p[3]}">${esc(p[0][0])}</div><h3>${esc(p[0])}</h3><div class="small muted">${esc(p[1])}</div><i>${esc(p[2])}</i></div>`).join('');
+
+const tl=[
+ ["2022","The Founding Summit","Camp Whittier, Santa Barbara County, CA",["Mary attends very pregnant with May, who is born the following month: the only Baker to attend her first reunion before being born.","Tubby completes a cross-country road trip and meets the family. Reviews: unanimously positive.","Uncle Mike drives the Gator everywhere. Walkable distances are reclassified as Gator distances."]],
+ ["2023","The Adirondack Expedition (Briefly)","Camp Dippikill, NY · hosted by Jenny & Simon",["The family selects a remote wilderness retreat, then spends nearly a day driving back to Scotia for Jumpin' Jack's.","Uncle Mike leads the hike to the kayaks. He is credited with 100% of the hiking and 0% of the paddling.","July 2: Amanda and Petra's legendary dinner. The archives are precise on the date and vague on the menu.","Special Guest Star: Ryan, in a limited engagement."]],
+ ["2024","Return to Camp Whittier","Hosted by Uncle Mike, Aunt Marion & family",["Mary attends pregnant again, this time with Freddy. Attendance by the unborn: 2 for 3.","Colin and Elena get married, the highlight of the trip.","Mary gives everyone COVID and is named Chief Distribution Officer."]],
+ ["2025","The Bagel Accords","Long Beach, NY · hosted by Erin, Mark, Michael & James",["Michael and James, lifeguards, are spotted at the reunion. Safest beach day on record.","Real New York bagels permanently ruin all other bagels.","Finale: Sarah's 40th birthday party."]],
+ ["2026","The Bend Experiment","Bend, OR · then Columbus, OH in October",["The reunion moves off the Fourth. The Loyalists attend and enjoy plenty of elbow room.","Finding: the Fourth of July is load-bearing.","October: Rachel & Jordan's wedding. If you call it a wedding, everyone comes."]],
+ ["2027","The Cape Cod Edition","Sandwich, MA · you are here",["Back on the Fourth of July, by popular demand and PTO calendars.","Golf carts procured, specifically for Uncle Mike.","Freddy attends his first reunion on the outside."]]
+];
+$('#timeline').innerHTML=tl.map((e,i)=>`<article class="${i==tl.length-1?'now':''}"><div class="yr">${e[0]}</div><h3>${esc(e[1])}</h3><div class="small muted">${esc(e[2])}</div><ul>${e[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+
+const shirt=(c,ink,mark)=>`<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M70 12 L40 22 L14 50 L34 66 L48 54 L48 142 L152 142 L152 54 L166 66 L186 50 L160 22 L130 12 Q100 32 70 12Z" fill="${c}" stroke="#0003" stroke-width="2"/>${mark}<text x="100" y="${mark?108:92}" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="18" fill="${ink}">BAKER</text></svg>`;
+const shirts=[
+ ["2023","Empire State of Mind","White short sleeve. Designed by Mom.",shirt("#ffffff","#16263a",'<path d="M78 58 l20-6 4 10 18-4 6 14-12 14-26 2-6-12z" fill="#b3263a"/>'),"A fan favorite among the upstate New York delegation. Historians note the committee achieved short sleeves."],
+ ["2024","Untitled (Mountains)","Dusty-blue long sleeve. Designed by Will & Mary.",shirt("#7f9bbd","#ffffff",'<circle cx="100" cy="78" r="26" fill="none" stroke="#fff" stroke-width="3"/><path d="M80 90 l12-18 8 10 10-16 12 24z" fill="#fff"/>'),"Met with mixed reviews: lovely colors, a less forgiving fit, long sleeves in a California summer. Look closely and you'll find Uncle Mike on the Gator."],
+ ["2027","Coming soon","Design under embargo.",shirt("#e8dcc5","#7a8290",""),"The committee has reviewed the feedback. Short sleeves are under serious consideration."]
+];
+$('#shirts').innerHTML=shirts.map(s=>`<div class="card shirt">${s[3]}<h3>${s[0]} · ${esc(s[1])}</h3><div class="small muted">${esc(s[2])}</div><div class="placard">${esc(s[4])}</div></div>`).join('');
+
+const C={arrive:["c-arrive","✈️ Best day to arrive","travel"],avoid:["c-avoid","⚠️ Avoid flying","travel"],leave:["c-leave","👋 Best day to leave","travel"],sox:["c-sox","⚾ Red Sox vs Orioles (date TBC)","act"],fourth:["c-fourth","🎆 July 4th","act"],lawn:["c-lawn","","act"],dinner:["c-dinner","","act"],game:["c-game","","act"],open:["c-open","","act"]};
+const cal=[
+ ["Sun","Jun 27",[]],["Mon","Jun 28",[]],
+ ["Tue","Jun 29",[["arrive"]]],
+ ["Wed","Jun 30",[["arrive"],["lawn","🏐 Arrivals + casual lawn games"],["open","🍽️ Welcome dinner · needs a host"],["game","🎲 Game night · held for the Games Master"]],1],
+ ["Thu","Jul 1",[["avoid"],["lawn","🏐 Beach or volleyball"],["open","🍽️ Dinner · needs a host"],["open","🎲 Game night · needs a host"]],1],
+ ["Fri","Jul 2",[["avoid"],["lawn","🥇 Lawn games tournament"],["dinner","🍽️ Anniversary of The Dinner (2023) · Amanda & Petra?"],["open","🎲 Game night · needs a host"]],1],
+ ["Sat","Jul 3",[["sox"],["lawn","🏖️ Beach / free day"],["open","🍽️ Dinner · needs a host"],["open","🎲 Game night · needs a host"]],1],
+ ["Sun","Jul 4",[["fourth"],["dinner","🍔 Cookout · fireworks safety by Mark"],["open","🎲 Game night after fireworks"]],1],
+ ["Mon","Jul 5",[["avoid"],["lawn","📷 Family photo + rematches"],["open","🍽️ Dinner · needs a host"],["game","🎵 Name That Tune (Michaela: 10-second handicap)"]],1],
+ ["Tue","Jul 6",[["leave"],["lawn","🌮 Taco Tuesday walk to Father's"],["dinner","🏆 Farewell dinner + Trophy Ceremony"],["open","🎲 Final game night"]],1],
+ ["Wed","Jul 7",[["leave"],["lawn","🚗 Departures"]],1],
+ ["Thu","Jul 8",[["leave"]]],["Fri","Jul 9",[]],["Sat","Jul 10",[]]
+];
+let view='all';
+const draw=()=>{
+ $('#days').innerHTML=cal.map(d=>{const ev=d[2].filter(e=>view=='all'||C[e[0]][2]==view);return `<div class="day ${d[3]?'reunion':''}"><div class="d">${esc(d[1].split(' ')[1])}<small>${esc(d[0])} ${esc(d[1].split(' ')[0])}</small></div><div class="ev">${ev.length?ev.map(e=>`<span class="chip ${C[e[0]][0]}">${esc(e[1]||C[e[0]][1])}</span>`).join(''):'<span class="small muted">Nothing scheduled</span>'}</div></div>`}).join('');
+ const L=view=='travel'?['arrive','avoid','leave']:view=='act'?['sox','fourth','lawn','dinner','game','open']:['arrive','avoid','leave','sox','lawn','dinner','game','open'];
+ const names={lawn:'Lawn games & outings',dinner:'Dinner',game:'Game night',open:'Open slot'};
+ $('#legend').innerHTML=L.map(k=>`<span class="chip ${C[k][0]}">${esc(names[k]||C[k][1])}</span>`).join('');
+ const open=cal.flatMap(d=>d[2]).filter(e=>e[0]=='open').length;
+ $('#progress').textContent=view=='travel'?'Tuesday, July 6 is also Taco Tuesday. Plan accordingly.':`${open} open slots need a host · sign-ups open soon`;
+};
+$$('[data-v]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;$$('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b));draw()}));
+draw();
+
+const cities=[["Bend, OR","BOS","No nonstop from Redmond. Connect via Seattle, Denver or Salt Lake, or drive to Portland for the nonstop."],["Portland, OR","BOS","Alaska's nonstop red-eye gets you to Boston by breakfast."],["Santa Barbara, CA","BOS","No nonstop from SBA. Connect via SFO or Denver, or drive about 2 hours to LAX."],["San Diego, CA","BOS","Look for a nonstop first. One-stops are plentiful."],["Los Angeles, CA","BOS","Lots of nonstops. Compare LAX with Burbank or Orange County."],["Atlanta, GA","BOS or PVD","Check Providence too. Please pack the games."],["Columbus, OH","BOS","Nonstops on Delta and American. Newlyweds fly free of judgment."],["Altamont, NY","Drive","About 3.5 hours via the Mass Pike."],["Long Beach, NY","Drive","About 4.5 hours. Avoid Friday, July 2."],["New Jersey","Drive","About 5 hours. Cross the Sagamore Bridge early."]];
+$('#cities').innerHTML=cities.map(c=>`<tr><td data-l="From"><b>${esc(c[0])}</b></td><td data-l="Fly into" style="white-space:nowrap">${esc(c[1])}</td><td data-l="Tip">${esc(c[2])}</td></tr>`).join('');
+$('#r-from').innerHTML=cities.map(c=>`<option>${esc(c[0])}</option>`).join('')+'<option>Somewhere else</option>';
+$('#rsvp').addEventListener('submit',e=>{e.preventDefault();const n=$('#r-name').value.trim()||'Your family',ok=$('#rsvpOk');ok.textContent=`Got it, ${n}. Your contribution has been logged with Corporate. (Preview only: this isn't saved anywhere yet.)`;ok.hidden=false});
+
+const guide={food:[["Fishermen's View","Canal views, boats deliver the fish. Get the lobster & crab bucket. Reserve ahead."],["Seafood Sam's","Hot lobster roll and fried clams, next to the Canal Visitor Center."],["Snowy Owl Cafe","The best <span data-w='coffee'>coffee</span> in Sandwich. Breakfast empanada + iced almond-milk latte."],["Café Chew","The Cody Chew for <span data-w='breakfast'>breakfast</span>, The Mother Hen for lunch."],["The Deli","Great breakfast sandwiches. Bagel expectations should be adjusted upon crossing the Sagamore Bridge."],["Father's Kitchen & Taphouse","Closest to the house. Fish tacos on Taco Tuesday. Recommended for descendants of 100% Irish ancestry."],["Sweet Tomatoes Pizza","Drive-thru thin crust, 7 minutes away. Classic pepperoni."],["Tree House Brewing","Go at sunset and grab an Adirondack chair upstairs."]],
+do:[["Sandy Neck Beach","10 min · lifeguards · the big classic beach day. Mind the piping plovers."],["Scorton Creek","7 min · calm, shallow water for floating and kayaking (Rideaway rents kayaks right there)."],["Town Neck Beach","9 min · no lifeguards, unless Michael and James are there, in which case: two."],["East Sandwich Beach","10 min · it looks walkable on a map. It is not."],["Heritage Museums & Gardens","100 acres, antique cars, a carousel."],["Wing Fort House","1641, walking distance. Recommended, not personally verified."],["Bike Zone Plus","E-bikes for the Cape Cod Rail Trail. Toddler carriages available."],["Mashpee Commons","Rainy-day shopping, Estia's grilled octopus and The Lanes bowling."]]};
+const drawGuide=g=>{$('#guide').innerHTML=guide[g].map(x=>`<div class="card"><h3>🐾 ${esc(x[0])}</h3><p class="small">${x[1]}</p></div>`).join('');applyAccent()};
+$$('[data-g]').forEach(b=>b.addEventListener('click',()=>{$$('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x==b));drawGuide(b.dataset.g)}));
+
+const W={simon:{dinner:'tea',breakfast:'brekkie',beach:'beaches (bring your cossie)',coffee:'coffee'},mark:{dinner:'dinnah',breakfast:'breakfast',beach:'da beaches',coffee:'cawfee'}};
+let accent='std';
+function applyAccent(){$$('[data-w]').forEach(s=>{const k=s.dataset.w;if(!s.dataset.o)s.dataset.o=s.textContent;s.textContent=accent=='std'?s.dataset.o:(W[accent][k]||s.dataset.o)});$('#accentNote').textContent=accent=='simon'?'Translated for our Australian colleague. G\'day, Simon.':accent=='mark'?'Translated for our Brooklyn colleague. Spelling unaffected. Mark is the champion.':''}
+$$('[data-a]').forEach(b=>b.addEventListener('click',()=>{accent=b.dataset.a;$$('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x==b));applyAccent()}));
+drawGuide('food');
+
+const sheet=$('#sheet');
+const open=html=>{$('#sheetBody').innerHTML=html;sheet.hidden=false};
+$('#sheetClose').addEventListener('click',()=>sheet.hidden=true);
+$('#seal').addEventListener('click',()=>open('<h2>☘️</h2><p>In loving memory of Grandmama, who was 100% Irish in every way that counted.</p>'));
+const methods=['the Modified Baker Method','the Gramps Coefficient','a system that predates electricity at the house (1963)'];
+$('#trophyBtn').addEventListener('click',()=>open(`<h2>The Trophy</h2><p><b>Official Rules:</b> ██████ ████ ███████ ██ ████. Points shall be awarded. ███ █████ (redacted by Brennan, for reasons he cannot discuss).</p><div class="scroll"><table><thead><tr><th>Team</th><th>Points</th><th>Note</th></tr></thead><tbody><tr><td>Altamont Bakers</td><td>14¾</td><td>+3, see Rule 7(b)</td></tr><tr><td>Thatcher</td><td>31</td><td>Under review</td></tr><tr><td>Bend Bakers</td><td>−2</td><td>Croquet incident, details sealed</td></tr></tbody></table></div><p class="small muted">Sample standings. Tallies are calculated using ${methods[Math.floor(Math.random()*3)]}. Chief Judge: Rachel.</p><p><b>FAQ.</b> What is the competition? Yes. How do I win? By having more points. Who keeps score? The Committee. (There is no Committee.)</p>`));
+
+const route=()=>{const h=(location.hash||'#home').slice(1);const ok=['home','schedule','trip','explore','photos'].includes(h)?h:'home';$$('.view').forEach(v=>v.hidden=v.id!='v-'+ok);$$('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')=='#'+ok?'page':'false'));window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
