@@ -6,10 +6,10 @@
 /* VOICE occasion, but app-like: modern, clean, quietly funny (palette sampled from the house watercolor)
    IDEA a polished travel/events app for one very specific family
    PICTURE the house watercolor as a big rounded card on an Atlantic-blue band
-   COLOUR white ground, Atlantic blue band, cranberry accent, sand surfaces
+   COLOUR paper + siding creams, sea-mist blues and driftwood greys, brick accent; Atlantic blue band, cranberry accent, sand surfaces
    TYPE Plus Jakarta Sans throughout; Pinyon Script for the one word "Baker"
    LAYOUT phone: blue hero (title, dates, countdown) > house card > 2x2 actions > swipe rows; laptop: hero split, rows become grids */
-:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#1e1915);--surf:light-dark(#f2e6d3,#2a231d);--surf2:light-dark(#fffdf8,#332a23);--ink:light-dark(#3b2a20,#f3e9dc);--soft:light-dark(#7a6656,#bba893);--line:light-dark(#e5d4bc,#4a3c30);--blue:light-dark(#8b5e43,#d9a77f);--blue2:#6f4a34;--cran:light-dark(#a8472c,#e8896a);--sea:light-dark(#6c8c5c,#a7c495);--amber:light-dark(#b9843a,#e3b86e);--purple:light-dark(#86759f,#c3b6d8);--orange:light-dark(#c16a42,#eba37f);--walnut:light-dark(#4a3326,#4a3326)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#1e1915);--surf:light-dark(#f2e6d3,#2a231d);--surf2:light-dark(#fffdf8,#332a23);--ink:light-dark(#3b2a20,#f3e9dc);--soft:light-dark(#7a6656,#bba893);--line:light-dark(#e5d4bc,#4a3c30);--blue:light-dark(#8b5e43,#d9a77f);--blue2:#6f4a34;--cran:light-dark(#a8472c,#e8896a);--sea:light-dark(#6c8c5c,#a7c495);--amber:light-dark(#b9843a,#e3b86e);--purple:light-dark(#86759f,#c3b6d8);--orange:light-dark(#c16a42,#eba37f);--walnut:light-dark(#4a3326,#4a3326);--mist:light-dark(#e8f0f2,#1c2a31);--mist2:light-dark(#d5e3e9,#253842);--slate:light-dark(#5b7d90,#9fc3d6);--drift:light-dark(#9aa5a6,#7f8a8b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
@@ -45,7 +45,7 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 @media(min-width:781px){body{padding-bottom:0}}
 .view[hidden]{display:none}
 /* hero */
-.hero{background:linear-gradient(180deg,var(--bg),var(--surf));color:var(--ink);padding-block:26px 0;overflow:hidden}
+.hero{background:linear-gradient(180deg,var(--mist2) 0%,var(--mist) 38%,var(--bg) 78%);color:var(--ink);padding-block:26px 0;overflow:hidden}
 .hero .wrap{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
 .eyebrow{font-size:14px;font-weight:600;color:var(--soft)}
 .hero h1 span{color:var(--cran)}
@@ -53,7 +53,10 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .titlerow{display:flex;gap:16px;align-items:center;margin-top:10px}
 .crestbtn{flex:none;width:78px;background:none;border:0;padding:0;cursor:pointer}
 .crestbtn svg{width:100%;height:auto;display:block}
-.flourish{display:block;width:180px;height:16px;margin-top:10px;color:var(--blue)}
+.flourish{display:block;width:180px;height:16px;margin-top:10px;color:var(--slate)}
+.sec.alt{background:var(--mist)}
+.alt .card{background:var(--surf2)}
+.dates .pill{box-shadow:0 1px 0 var(--mist2)}
 @media(min-width:900px){.crestbtn{width:118px}}
 .logo .script{font-size:26px;color:var(--cran);line-height:1}
 .fcrest{width:64px;display:block;margin-bottom:8px}
@@ -70,6 +73,7 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 /* quick actions */
 .qa{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .qa a{display:grid;gap:10px;align-content:space-between;min-height:108px;padding:16px;border-radius:20px;text-decoration:none;background:var(--surf)}
+.qa a:nth-child(even){background:var(--mist)}
 .qa a b{font-size:16px;letter-spacing:-.01em}
 .qa a small{display:block;color:var(--soft);font-size:13px;font-weight:500}
 .qa .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff}
@@ -102,7 +106,7 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .seg button{flex:1;border:0;background:none;color:var(--soft);font:700 15px "Plus Jakarta Sans";padding:10px 8px;border-radius:11px;cursor:pointer;min-height:44px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--surf2);color:var(--ink);box-shadow:0 1px 3px #0002}
 .strip{position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:10;background:var(--bg);padding-block:10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}
-.strip a{flex:none;display:grid;justify-items:center;width:54px;padding:8px 0;border-radius:14px;background:var(--surf);text-decoration:none;font-weight:800;font-size:18px;line-height:1.1}
+.strip a{flex:none;display:grid;justify-items:center;width:54px;padding:8px 0;border-radius:14px;background:var(--mist);text-decoration:none;font-weight:800;font-size:18px;line-height:1.1}
 .strip a small{font-size:11px;font-weight:600;color:var(--soft)}
 .strip a.r{background:color-mix(in srgb,var(--cran) 14%,var(--surf));color:var(--cran)}
 .day{padding:16px 0;border-bottom:1px solid var(--line)}
@@ -175,7 +179,7 @@ footer a{color:#fff}
     <div class="qa">
       <a href="#trip"><span class="ic" style="background:var(--cran)"></span><span><b>RSVP</b><small>Are you coming?</small></span></a>
       <a href="#schedule"><span class="ic" style="background:var(--orange)"></span><span><b>Host a night</b><small>Dinner or game night</small></span></a>
-      <a href="#trip"><span class="ic" style="background:var(--blue)"></span><span><b>Flights</b><small>Best days to fly</small></span></a>
+      <a href="#trip"><span class="ic" style="background:var(--slate)"></span><span><b>Flights</b><small>Best days to fly</small></span></a>
       <a href="#photos"><span class="ic" style="background:var(--sea)"></span><span><b>Photos</b><small>The Official Archive</small></span></a>
     </div>
   </div></div>
@@ -185,7 +189,7 @@ footer a{color:#fff}
     <div class="row" id="upnext"></div>
   </div></div>
 
-  <div class="g sec"><div class="wrap">
+  <div class="g sec alt"><div class="wrap">
     <div class="head"><h2>Meet the Bakers</h2><span class="sm soft">Tap a dot on the house too</span></div>
     <div class="row" id="people"></div>
   </div></div>
@@ -202,7 +206,7 @@ footer a{color:#fff}
     <div class="row" id="shirts"></div>
   </div></div>
 
-  <div class="g sec"><div class="wrap story">
+  <div class="g sec alt"><div class="wrap story">
     <h2>Our Story</h2>
     <div class="row">
       <div class="card"><h3>The house, est. 1889</h3><p class="sm soft" style="margin-top:6px">Alexander Boght, a Finnish immigrant with a baby on the way, bought this land and later became a cranberry bog foreman, the most Cape Cod job title ever recorded.</p></div>
@@ -308,7 +312,7 @@ const cast=[
  {x:77,y:44,n:"Uncle Sean",c:"Atlanta, GA",t:"Games Master",d:"Game night is in session. Rulings are final. Appeals may be filed with the Games Master.",k:"var(--amber)"},
  {x:22,y:12,n:"Amanda & Petra",c:"",t:"Pro softball · Legendary dinner",d:"Scoreboard: AMANDA 47 · EVERYONE ELSE 0. Hosts of The Dinner, July 2, 2023.",k:"var(--purple)"},
  {x:6,y:72,n:"Tubby",c:"Sandwich, MA",t:"Chief Morale Officer",d:"Most reunions attended (Canine Division). Usually behind something.",k:"#8a7a6b"},
- {n:"Aunt Marion",c:"Santa Barbara, CA",t:"Chief Archivist",d:"Maintains the Official Timeline. Also Chief Sun Safety Officer.",k:"var(--blue)"},
+ {n:"Aunt Marion",c:"Santa Barbara, CA",t:"Chief Archivist",d:"Maintains the Official Timeline. Also Chief Sun Safety Officer.",k:"var(--slate)"},
  {n:"Michaela",c:"Portland, OR",t:"Chief Music Officer",d:"Undefeated at Name That Tune. Competes with a 10-second handicap.",k:"var(--orange)"},
  {n:"Brennan & Kelly",c:"San Diego area",t:"VP of ████ · Early Childhood Ed",d:"Kelly is cleared to know where Brennan works. She is not cleared to tell us.",k:"var(--walnut)"},
  {n:"Simon, Jenny, Oliver & Thatcher",c:"Altamont, NY",t:"Northeast Regional Office",d:"Chief Formality Officer, COO, Head of Defense, VP of Snack Procurement.",k:"var(--cran)"},
@@ -322,7 +326,7 @@ $$('[data-c]').forEach(b=>b.addEventListener('click',()=>showCast(+b.dataset.c))
 
 $('#count').textContent=Math.max(0,Math.ceil((new Date(2027,5,30)-new Date())/864e5)).toLocaleString();
 
-const up=[["Wed Jun 30","Welcome night","Game night held for the Games Master","var(--blue)"],["Fri Jul 2","Anniversary of The Dinner","Amanda & Petra, encore?","var(--orange)"],["Jul 2–4","Red Sox vs Orioles","Fenway, date TBC","var(--cran)"],["Sun Jul 4","Fourth of July","Cookout, fireworks safety by Mark","var(--walnut)"],["Tue Jul 6","Trophy Ceremony","Results final. Results may change.","var(--purple)"]];
+const up=[["Wed Jun 30","Welcome night","Game night held for the Games Master","var(--slate)"],["Fri Jul 2","Anniversary of The Dinner","Amanda & Petra, encore?","var(--orange)"],["Jul 2–4","Red Sox vs Orioles","Fenway, date TBC","var(--cran)"],["Sun Jul 4","Fourth of July","Cookout, fireworks safety by Mark","var(--walnut)"],["Tue Jul 6","Trophy Ceremony","Results final. Results may change.","var(--purple)"]];
 $('#upnext').innerHTML=up.map(u=>`<div class="up" style="background:${u[3]}"><span class="when">${esc(u[0])}</span><h3 style="font-size:20px">${esc(u[1])}</h3><span class="sm" style="opacity:.85">${esc(u[2])}</span></div>`).join('');
 
 const tl=[
@@ -341,7 +345,7 @@ const sh=(c,ink,mark)=>`<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M
 const shirts=[["2023 · Empire State of Mind","Designed by Mom",sh("#fff","#0e1726",'<path d="M78 58 l20-6 4 10 18-4 6 14-12 14-26 2-6-12z" fill="#e11d48"/>'),"A fan favorite with the upstate delegation. Short sleeves achieved."],["2024 · Untitled (Mountains)","Designed by Will & Mary",sh("#7f9bbd","#fff",'<circle cx="100" cy="78" r="26" fill="none" stroke="#fff" stroke-width="3"/><path d="M80 90 l12-18 8 10 10-16 12 24z" fill="#fff"/>'),"Mixed reviews. Lovely colors, long sleeves in a California summer. Uncle Mike is hidden on the Gator."],["2027 · Coming soon","Design under embargo",sh("#efe3d0","#a08c7a",""),"The committee has reviewed the feedback."]];
 $('#shirts').innerHTML=shirts.map(s=>`<div class="card shirt">${s[2]}<h3>${esc(s[0])}</h3><p class="sm soft">${esc(s[1])}</p><p class="plac">${esc(s[3])}</p></div>`).join('');
 
-const K={arrive:["var(--sea)","Best day to arrive","travel"],avoid:["var(--amber)","Avoid flying today","travel"],leave:["var(--blue)","Best day to leave","travel"],sox:["var(--cran)","Red Sox vs Orioles (date TBC)","act"],fourth:["var(--walnut)","Fourth of July","act"],lawn:["var(--sea)","","act"],dinner:["var(--orange)","","act"],game:["var(--purple)","","act"],open:["var(--line)","","act"]};
+const K={arrive:["var(--sea)","Best day to arrive","travel"],avoid:["var(--amber)","Avoid flying today","travel"],leave:["var(--slate)","Best day to leave","travel"],sox:["var(--cran)","Red Sox vs Orioles (date TBC)","act"],fourth:["var(--walnut)","Fourth of July","act"],lawn:["var(--sea)","","act"],dinner:["var(--orange)","","act"],game:["var(--purple)","","act"],open:["var(--line)","","act"]};
 const cal=[["Tue","Jun 29",[["arrive"]]],["Wed","Jun 30",[["arrive"],["lawn","Arrivals + casual lawn games"],["open","Welcome dinner"],["game","Game night · held for the Games Master"]],1],["Thu","Jul 1",[["avoid"],["lawn","Beach or volleyball"],["open","Dinner"],["open","Game night"]],1],["Fri","Jul 2",[["avoid"],["lawn","Lawn games tournament"],["dinner","Anniversary of The Dinner · Amanda & Petra?"],["open","Game night"]],1],["Sat","Jul 3",[["sox"],["lawn","Beach / free day"],["open","Dinner"],["open","Game night"]],1],["Sun","Jul 4",[["fourth"],["dinner","Cookout · fireworks safety by Mark"],["open","Game night after fireworks"]],1],["Mon","Jul 5",[["avoid"],["lawn","Family photo + rematches"],["open","Dinner"],["game","Name That Tune · Michaela has a handicap"]],1],["Tue","Jul 6",[["leave"],["lawn","Taco Tuesday walk to Father's"],["dinner","Farewell dinner + Trophy Ceremony"],["open","Final game night"]],1],["Wed","Jul 7",[["leave"],["lawn","Departures"]],1],["Thu","Jul 8",[["leave"]]]];
 let view='all';
 const draw=()=>{
@@ -374,7 +378,7 @@ drawG('food');
 const crestSVG=id=>`<svg viewBox="0 0 200 250" role="img" aria-label="Baker family crest"><defs><clipPath id="${id}"><path d="M32 52H168V132Q168 196 100 226Q32 196 32 132Z"/></clipPath></defs>
 <path d="M62 46 L56 18 L78 34 L100 10 L122 34 L144 18 L138 46Z" fill="var(--amber)" stroke="var(--walnut)" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="100" cy="10" r="5" fill="var(--cran)"/>
-<g clip-path="url(#${id})"><rect x="0" y="0" width="100" height="130" fill="var(--sea)"/><rect x="100" y="0" width="100" height="130" fill="var(--surf)"/><rect x="0" y="130" width="100" height="120" fill="var(--surf)"/><rect x="100" y="130" width="100" height="120" fill="var(--cran)"/></g>
+<g clip-path="url(#${id})"><rect x="0" y="0" width="100" height="130" fill="var(--sea)"/><rect x="100" y="0" width="100" height="130" fill="var(--mist2)"/><rect x="0" y="130" width="100" height="120" fill="var(--surf)"/><rect x="100" y="130" width="100" height="120" fill="var(--cran)"/></g>
 <path d="M32 52H168V132Q168 196 100 226Q32 196 32 132Z" fill="none" stroke="var(--walnut)" stroke-width="5"/>
 <path d="M100 52V214M32 130H168" stroke="var(--walnut)" stroke-width="3"/>
 <g fill="#fbf7ee" stroke="var(--walnut)" stroke-width="2" stroke-linejoin="round"><path d="M46 118V92L66 74L86 92V118Z"/><rect x="74" y="72" width="7" height="12"/><rect x="60" y="102" width="10" height="16" fill="var(--cran)"/></g>
