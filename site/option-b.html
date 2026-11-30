@@ -3,13 +3,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, but app-like: modern, clean, quietly funny
+/* VOICE occasion, but app-like: modern, clean, quietly funny (palette sampled from the house watercolor)
    IDEA a polished travel/events app for one very specific family
    PICTURE the house watercolor as a big rounded card on an Atlantic-blue band
    COLOUR white ground, Atlantic blue band, cranberry accent, sand surfaces
    TYPE Plus Jakarta Sans throughout, heavy display weights
    LAYOUT phone: blue hero (title, dates, countdown) > house card > 2x2 actions > swipe rows; laptop: hero split, rows become grids */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--surf:light-dark(#f5f1ea,#141d2e);--surf2:light-dark(#ffffff,#1b2538);--ink:light-dark(#0e1726,#eef2f8);--soft:light-dark(#5d6878,#9aa6b8);--line:light-dark(#e8e2d8,#263247);--blue:#1d4ed8;--blue2:#163ba6;--cran:light-dark(#e11d48,#fb7185);--sea:light-dark(#0f9f8a,#5eead4);--amber:light-dark(#c2770c,#fbbf24);--purple:light-dark(#7c3aed,#c4b5fd);--orange:light-dark(#ea580c,#fdba74)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#1e1915);--surf:light-dark(#f2e6d3,#2a231d);--surf2:light-dark(#fffdf8,#332a23);--ink:light-dark(#3b2a20,#f3e9dc);--soft:light-dark(#7a6656,#bba893);--line:light-dark(#e5d4bc,#4a3c30);--blue:light-dark(#8b5e43,#d9a77f);--blue2:#6f4a34;--cran:light-dark(#a8472c,#e8896a);--sea:light-dark(#6c8c5c,#a7c495);--amber:light-dark(#b9843a,#e3b86e);--purple:light-dark(#86759f,#c3b6d8);--orange:light-dark(#c16a42,#eba37f);--walnut:light-dark(#4a3326,#4a3326)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
@@ -24,7 +24,6 @@ a{color:inherit}
 .sec{padding-block:28px}
 .head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
 .head a{font-size:14px;font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap}
-:root[data-theme=dark] .head a{color:#93b4ff}
 .soft{color:var(--soft)}
 .sm{font-size:14px}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap}
@@ -36,29 +35,30 @@ a{color:inherit}
 body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
 .bar .wrap{display:flex;align-items:center;gap:12px;height:58px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
-.logo i{width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 15px "Plus Jakarta Sans";font-style:normal}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--cran);color:#fff;display:grid;place-items:center;font:800 15px "Plus Jakarta Sans";font-style:normal}
 .nav{display:flex;gap:2px;margin-left:auto}
 .nav a{display:flex;align-items:center;gap:7px;padding:9px 12px;border-radius:11px;text-decoration:none;font-weight:600;font-size:15px;color:var(--soft)}
 .nav a[aria-current=page]{background:var(--surf);color:var(--ink)}
 .nav svg{width:20px;height:20px;flex:none}
 .icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surf2);display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
-@media(max-width:780px){.nav{position:fixed;left:0;right:0;bottom:0;margin:0;justify-content:space-around;background:var(--surf2);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}.nav a{flex-direction:column;gap:3px;font-size:11px;padding:6px 8px;min-width:58px}.nav a[aria-current=page]{background:none;color:var(--blue)}:root[data-theme=dark] .nav a[aria-current=page]{color:#93b4ff}.icon-btn.t{margin-left:auto}}
+@media(max-width:780px){.nav{position:fixed;left:0;right:0;bottom:0;margin:0;justify-content:space-around;background:var(--surf2);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}.nav a{flex-direction:column;gap:3px;font-size:11px;padding:6px 8px;min-width:58px}.nav a[aria-current=page]{background:none;color:var(--blue)}.icon-btn.t{margin-left:auto}}
 @media(min-width:781px){body{padding-bottom:0}}
 .view[hidden]{display:none}
 /* hero */
-.hero{background:linear-gradient(160deg,var(--blue),var(--blue2));color:#fff;padding-block:26px 0;overflow:hidden}
+.hero{background:linear-gradient(180deg,var(--bg),var(--surf));color:var(--ink);padding-block:26px 0;overflow:hidden}
 .hero .wrap{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
-.eyebrow{font-size:14px;font-weight:600;opacity:.85}
-.hero h1 span{color:#ffd7de}
+.eyebrow{font-size:14px;font-weight:600;color:var(--soft)}
+.hero h1 span{color:var(--cran)}
 .dates{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.dates .pill{background:#ffffff1f;color:#fff}
+.dates .pill{background:var(--surf2);color:var(--ink);border:1px solid var(--line)}
 .cd{display:flex;align-items:baseline;gap:10px;margin-top:18px}
-.cd b{font-size:clamp(44px,10vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.cd span{font-size:15px;opacity:.85}
-.housecard{position:relative;border-radius:24px 24px 0 0;overflow:hidden;background:#fbf7ee;align-self:end}
+.cd b{color:var(--cran);font-size:clamp(44px,10vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.cd span{font-size:15px;color:var(--soft)}
+.housecard{position:relative;overflow:hidden;align-self:end;mix-blend-mode:multiply}
+:root[data-theme=dark] .housecard{mix-blend-mode:normal;background:#fbf7ee;border-radius:24px 24px 0 0}
 .housecard img{display:block;width:100%;height:auto}
-.dot{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:var(--cran);color:#fff;font:800 13px "Plus Jakarta Sans";cursor:pointer;box-shadow:0 3px 10px #0005;padding:0}
-@media(min-width:900px){.hero{padding-block:44px 0}.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:end}.hero .txt{padding-bottom:40px}.housecard{border-radius:24px 24px 0 0}}
+.dot{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:3px solid #fffdf8;background:var(--cran);mix-blend-mode:normal;color:#fff;font:800 13px "Plus Jakarta Sans";cursor:pointer;box-shadow:0 3px 10px #0005;padding:0}
+@media(min-width:900px){.hero{padding-block:44px 0}.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:end}.hero .txt{padding-bottom:40px}}
 /* quick actions */
 .qa{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .qa a{display:grid;gap:10px;align-content:space-between;min-height:108px;padding:16px;border-radius:20px;text-decoration:none;background:var(--surf)}
@@ -104,7 +104,6 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .ev{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surf);border-radius:14px;padding:12px 14px 12px 0;font-size:15px}
 .ev i{height:100%;min-height:22px;border-radius:0 4px 4px 0}
 .ev .act{font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap;background:none;border:0;cursor:pointer;padding:6px 0}
-:root[data-theme=dark] .ev .act{color:#93b4ff}
 .ev.open{background:none;border:1.5px dashed var(--line)}
 /* forms */
 .form{display:grid;gap:14px}
@@ -117,7 +116,6 @@ input,select{font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px;border:1
 .city{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
 .city b{display:flex;justify-content:space-between;gap:10px}
 .city b span{font-size:13px;color:var(--blue);white-space:nowrap}
-:root[data-theme=dark] .city b span{color:#93b4ff}
 .meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 6px}.meter i{display:block;height:100%;width:23%;background:var(--cran)}
 .gcard h3{margin-bottom:6px}
 .gcard .tag{font-size:12px;font-weight:700;color:var(--sea);margin-bottom:6px;display:block}
@@ -127,14 +125,14 @@ input,select{font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px;border:1
 .sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
 @media(min-width:780px){.sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);border-radius:24px;padding:24px}.sheet .grab{display:none}}
 .tbl{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}.tbl td{padding:8px 4px;border-bottom:1px solid var(--line)}.tbl td:nth-child(2){text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-footer{background:#0e1726;color:#c9d3e2;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));margin-top:12px}
+footer{background:var(--walnut);color:#eadcc8;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));margin-top:12px}
 footer .wrap{display:grid;gap:22px}
 @media(min-width:780px){footer .wrap{grid-template-columns:1.2fr 1fr 1fr}}
 footer a{color:#fff}
-.seal{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #86efac;color:#bbf7d0;background:none;border-radius:999px;padding:8px 14px;font:700 14px "Plus Jakarta Sans";cursor:pointer;min-height:44px}
+.seal{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #a7c495;color:#d4e6c6;background:none;border-radius:999px;padding:8px 14px;font:700 14px "Plus Jakarta Sans";cursor:pointer;min-height:44px}
 .acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .acc button{background:#ffffff12;color:#fff;border:1px solid #ffffff2a;border-radius:10px;padding:8px 12px;font:600 14px "Plus Jakarta Sans";cursor:pointer;min-height:44px}
-.acc button[aria-pressed=true]{background:#fff;color:#0e1726}
+.acc button[aria-pressed=true]{background:#fbf7ee;color:#4a3326}
 .spon img{width:140px;display:block;margin-top:6px}
 .note{font-size:13px;text-align:center;padding:8px 16px;background:var(--surf);color:var(--soft)}
 </style>
@@ -293,17 +291,17 @@ const close=()=>{sheet.hidden=scrim.hidden=true};
 $('#close').addEventListener('click',close);scrim.addEventListener('click',close);
 
 const cast=[
- {x:16,y:86,n:"Uncle Mike",c:"Bend, OR",t:"Director of Fleet Operations",d:"Golf cart #1 of 2, reserved. Range: the yard. Walking: not observed. Undefeated against the lake.",k:"#0f9f8a"},
- {x:44,y:92,n:"May & Freddy",c:"Sandwich, MA",t:"T-ball division",d:"The ball is still on the tee. May: Director of Hugs. Freddy: Head of Player Development.",k:"#e11d48"},
- {x:77,y:44,n:"Uncle Sean",c:"Atlanta, GA",t:"Games Master",d:"Game night is in session. Rulings are final. Appeals may be filed with the Games Master.",k:"#c2770c"},
- {x:22,y:12,n:"Amanda & Petra",c:"",t:"Pro softball · Legendary dinner",d:"Scoreboard: AMANDA 47 · EVERYONE ELSE 0. Hosts of The Dinner, July 2, 2023.",k:"#7c3aed"},
- {x:6,y:72,n:"Tubby",c:"Sandwich, MA",t:"Chief Morale Officer",d:"Most reunions attended (Canine Division). Usually behind something.",k:"#64748b"},
- {n:"Aunt Marion",c:"Santa Barbara, CA",t:"Chief Archivist",d:"Maintains the Official Timeline. Also Chief Sun Safety Officer.",k:"#1d4ed8"},
- {n:"Michaela",c:"Portland, OR",t:"Chief Music Officer",d:"Undefeated at Name That Tune. Competes with a 10-second handicap.",k:"#db2777"},
- {n:"Brennan & Kelly",c:"San Diego area",t:"VP of ████ · Early Childhood Ed",d:"Kelly is cleared to know where Brennan works. She is not cleared to tell us.",k:"#0e1726"},
- {n:"Simon, Jenny, Oliver & Thatcher",c:"Altamont, NY",t:"Northeast Regional Office",d:"Chief Formality Officer, COO, Head of Defense, VP of Snack Procurement.",k:"#e11d48"},
- {n:"Erin, Mark, Michael & James",c:"Long Beach, NY",t:"Long Beach Regional Office",d:"Head of Education, Spelling Bee Champion, Department of Beach Safety.",k:"#0f9f8a"},
- {n:"Rachel & Jordan",c:"Ohio",t:"Just married",d:"Chief Judge · Director of Government Relations.",k:"#7c3aed"}
+ {x:16,y:86,n:"Uncle Mike",c:"Bend, OR",t:"Director of Fleet Operations",d:"Golf cart #1 of 2, reserved. Range: the yard. Walking: not observed. Undefeated against the lake.",k:"var(--sea)"},
+ {x:44,y:92,n:"May & Freddy",c:"Sandwich, MA",t:"T-ball division",d:"The ball is still on the tee. May: Director of Hugs. Freddy: Head of Player Development.",k:"var(--cran)"},
+ {x:77,y:44,n:"Uncle Sean",c:"Atlanta, GA",t:"Games Master",d:"Game night is in session. Rulings are final. Appeals may be filed with the Games Master.",k:"var(--amber)"},
+ {x:22,y:12,n:"Amanda & Petra",c:"",t:"Pro softball · Legendary dinner",d:"Scoreboard: AMANDA 47 · EVERYONE ELSE 0. Hosts of The Dinner, July 2, 2023.",k:"var(--purple)"},
+ {x:6,y:72,n:"Tubby",c:"Sandwich, MA",t:"Chief Morale Officer",d:"Most reunions attended (Canine Division). Usually behind something.",k:"#8a7a6b"},
+ {n:"Aunt Marion",c:"Santa Barbara, CA",t:"Chief Archivist",d:"Maintains the Official Timeline. Also Chief Sun Safety Officer.",k:"var(--blue)"},
+ {n:"Michaela",c:"Portland, OR",t:"Chief Music Officer",d:"Undefeated at Name That Tune. Competes with a 10-second handicap.",k:"var(--orange)"},
+ {n:"Brennan & Kelly",c:"San Diego area",t:"VP of ████ · Early Childhood Ed",d:"Kelly is cleared to know where Brennan works. She is not cleared to tell us.",k:"var(--walnut)"},
+ {n:"Simon, Jenny, Oliver & Thatcher",c:"Altamont, NY",t:"Northeast Regional Office",d:"Chief Formality Officer, COO, Head of Defense, VP of Snack Procurement.",k:"var(--cran)"},
+ {n:"Erin, Mark, Michael & James",c:"Long Beach, NY",t:"Long Beach Regional Office",d:"Head of Education, Spelling Bee Champion, Department of Beach Safety.",k:"var(--sea)"},
+ {n:"Rachel & Jordan",c:"Ohio",t:"Just married",d:"Chief Judge · Director of Government Relations.",k:"var(--purple)"}
 ];
 const showCast=i=>{const p=cast[i];open(`<div class="person"><div class="av" style="background:${p.k}">${esc(p.n[0])}</div><div><h2 style="font-size:24px">${esc(p.n)}</h2><p class="sm soft">${esc(p.t)}${p.c?' · '+esc(p.c):''}</p></div></div><p style="margin-top:14px">${esc(p.d)}</p><p class="sm soft" style="margin-top:12px">Caricature illustration in production.</p>`)};
 $('#dots').innerHTML=cast.map((p,i)=>p.x==null?'':`<button class="dot" style="left:${p.x}%;top:${p.y}%" data-c="${i}" aria-label="${esc(p.n)}">${i+1}</button>`).join('');
@@ -312,7 +310,7 @@ $$('[data-c]').forEach(b=>b.addEventListener('click',()=>showCast(+b.dataset.c))
 
 $('#count').textContent=Math.max(0,Math.ceil((new Date(2027,5,30)-new Date())/864e5)).toLocaleString();
 
-const up=[["Wed Jun 30","Welcome night","Game night held for the Games Master","var(--blue)"],["Fri Jul 2","Anniversary of The Dinner","Amanda & Petra, encore?","var(--orange)"],["Jul 2–4","Red Sox vs Orioles","Fenway, date TBC","var(--cran)"],["Sun Jul 4","Fourth of July","Cookout, fireworks safety by Mark","#0e1726"],["Tue Jul 6","Trophy Ceremony","Results final. Results may change.","var(--purple)"]];
+const up=[["Wed Jun 30","Welcome night","Game night held for the Games Master","var(--blue)"],["Fri Jul 2","Anniversary of The Dinner","Amanda & Petra, encore?","var(--orange)"],["Jul 2–4","Red Sox vs Orioles","Fenway, date TBC","var(--cran)"],["Sun Jul 4","Fourth of July","Cookout, fireworks safety by Mark","var(--walnut)"],["Tue Jul 6","Trophy Ceremony","Results final. Results may change.","var(--purple)"]];
 $('#upnext').innerHTML=up.map(u=>`<div class="up" style="background:${u[3]}"><span class="when">${esc(u[0])}</span><h3 style="font-size:20px">${esc(u[1])}</h3><span class="sm" style="opacity:.85">${esc(u[2])}</span></div>`).join('');
 
 const tl=[
@@ -328,10 +326,10 @@ $$('#years button').forEach(b=>b.addEventListener('click',()=>showYr(+b.dataset.
 showYr(tl.length-1);
 
 const sh=(c,ink,mark)=>`<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M70 12 L40 22 L14 50 L34 66 L48 54 L48 142 L152 142 L152 54 L166 66 L186 50 L160 22 L130 12 Q100 32 70 12Z" fill="${c}" stroke="#0002" stroke-width="2"/>${mark}<text x="100" y="${mark?110:92}" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="17" fill="${ink}">BAKER</text></svg>`;
-const shirts=[["2023 · Empire State of Mind","Designed by Mom",sh("#fff","#0e1726",'<path d="M78 58 l20-6 4 10 18-4 6 14-12 14-26 2-6-12z" fill="#e11d48"/>'),"A fan favorite with the upstate delegation. Short sleeves achieved."],["2024 · Untitled (Mountains)","Designed by Will & Mary",sh("#7f9bbd","#fff",'<circle cx="100" cy="78" r="26" fill="none" stroke="#fff" stroke-width="3"/><path d="M80 90 l12-18 8 10 10-16 12 24z" fill="#fff"/>'),"Mixed reviews. Lovely colors, long sleeves in a California summer. Uncle Mike is hidden on the Gator."],["2027 · Coming soon","Design under embargo",sh("#e8e2d8","#94a3b8",""),"The committee has reviewed the feedback."]];
+const shirts=[["2023 · Empire State of Mind","Designed by Mom",sh("#fff","#0e1726",'<path d="M78 58 l20-6 4 10 18-4 6 14-12 14-26 2-6-12z" fill="#e11d48"/>'),"A fan favorite with the upstate delegation. Short sleeves achieved."],["2024 · Untitled (Mountains)","Designed by Will & Mary",sh("#7f9bbd","#fff",'<circle cx="100" cy="78" r="26" fill="none" stroke="#fff" stroke-width="3"/><path d="M80 90 l12-18 8 10 10-16 12 24z" fill="#fff"/>'),"Mixed reviews. Lovely colors, long sleeves in a California summer. Uncle Mike is hidden on the Gator."],["2027 · Coming soon","Design under embargo",sh("#efe3d0","#a08c7a",""),"The committee has reviewed the feedback."]];
 $('#shirts').innerHTML=shirts.map(s=>`<div class="card shirt">${s[2]}<h3>${esc(s[0])}</h3><p class="sm soft">${esc(s[1])}</p><p class="plac">${esc(s[3])}</p></div>`).join('');
 
-const K={arrive:["var(--sea)","Best day to arrive","travel"],avoid:["var(--amber)","Avoid flying today","travel"],leave:["var(--blue)","Best day to leave","travel"],sox:["var(--cran)","Red Sox vs Orioles (date TBC)","act"],fourth:["#0e1726","Fourth of July","act"],lawn:["var(--sea)","","act"],dinner:["var(--orange)","","act"],game:["var(--purple)","","act"],open:["var(--line)","","act"]};
+const K={arrive:["var(--sea)","Best day to arrive","travel"],avoid:["var(--amber)","Avoid flying today","travel"],leave:["var(--blue)","Best day to leave","travel"],sox:["var(--cran)","Red Sox vs Orioles (date TBC)","act"],fourth:["var(--walnut)","Fourth of July","act"],lawn:["var(--sea)","","act"],dinner:["var(--orange)","","act"],game:["var(--purple)","","act"],open:["var(--line)","","act"]};
 const cal=[["Tue","Jun 29",[["arrive"]]],["Wed","Jun 30",[["arrive"],["lawn","Arrivals + casual lawn games"],["open","Welcome dinner"],["game","Game night · held for the Games Master"]],1],["Thu","Jul 1",[["avoid"],["lawn","Beach or volleyball"],["open","Dinner"],["open","Game night"]],1],["Fri","Jul 2",[["avoid"],["lawn","Lawn games tournament"],["dinner","Anniversary of The Dinner · Amanda & Petra?"],["open","Game night"]],1],["Sat","Jul 3",[["sox"],["lawn","Beach / free day"],["open","Dinner"],["open","Game night"]],1],["Sun","Jul 4",[["fourth"],["dinner","Cookout · fireworks safety by Mark"],["open","Game night after fireworks"]],1],["Mon","Jul 5",[["avoid"],["lawn","Family photo + rematches"],["open","Dinner"],["game","Name That Tune · Michaela has a handicap"]],1],["Tue","Jul 6",[["leave"],["lawn","Taco Tuesday walk to Father's"],["dinner","Farewell dinner + Trophy Ceremony"],["open","Final game night"]],1],["Wed","Jul 7",[["leave"],["lawn","Departures"]],1],["Thu","Jul 8",[["leave"]]]];
 let view='all';
 const draw=()=>{
